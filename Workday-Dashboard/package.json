@@ -1,0 +1,12 @@
+{
+  "name": "workday-dashboard",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Local operations dashboard with schedules, inventory, exports and voice assistant",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}
