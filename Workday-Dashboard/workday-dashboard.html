@@ -1,23 +1,1359 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>Workday · Operations dashboard</title>
-<style>
-:root{--bg:#090d18;--panel:#131d2e;--line:#29364c;--text:#edf1fb;--muted:#91a0b8;--blue:#8582ff;--green:#4bc9a2}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% -15%,#292750,transparent 34%),var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.sidebar{position:sticky;top:0;height:100vh;background:#0d1322;border-right:1px solid #222e43;padding:22px 14px;display:flex;flex-direction:column}.brand{display:flex;gap:10px;align-items:center;margin:2px 10px 28px}.brand-logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#9d99ff,#514bd1);display:grid;place-items:center;font-weight:800}.brand-name{font-weight:750}.brand-caption{font-size:9px;color:#77849c;letter-spacing:.7px}.nav-title{font-size:9px;color:#73809a;text-transform:uppercase;letter-spacing:1.2px;padding:0 10px;margin:0 0 7px}.nav{display:grid;gap:5px;margin-bottom:21px}.nav-btn{border:1px solid transparent;background:transparent;color:#a7b2c8;text-align:left;border-radius:9px;padding:10px;display:flex;gap:11px;align-items:center}.nav-btn:hover,.nav-btn.active{background:#1d2340;color:white;border-color:#36385f}.nav-ico{color:#9a96ff}.nav-text{font-size:11px}.sidebar-foot{margin-top:auto}.db-state{font-size:9px;color:#8b98ae;padding:10px;display:flex;gap:8px;align-items:center}.db-dot{width:7px;height:7px;border-radius:50%;background:var(--green)}.user-mini{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid var(--line);background:#141d2d;border-radius:10px}.avatar{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#36375e;color:#d8d7ff;font-weight:700}.user-mini b,.user-mini small{display:block;font-size:10px}.user-mini small{color:var(--muted)}main{min-width:0;max-width:1550px;width:100%;margin:auto;padding:27px clamp(15px,3vw,42px) 55px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.crumb{font-size:10px;color:var(--muted)}.page-title{font-size:24px;letter-spacing:-.5px;margin:2px 0 0}.top-right{display:flex;align-items:center;gap:8px}.date-text{font-size:10px;color:#8996ad}.button{border:1px solid #334056;background:#151f31;color:#d3dceb;padding:8px 12px;border-radius:8px;font-size:10px;font-weight:650}.button:hover{background:#202b42;color:white}.button.primary{background:linear-gradient(135deg,#7773f0,#5752d2);border-color:#7773f0;color:white}.button.danger{background:#291923;border-color:#62333e;color:#ff9da8}.button.sm{padding:6px 9px;font-size:9px}.button.icon{height:29px;width:29px;padding:0}.view{display:none}.view.active{display:block;animation:fade .2s}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}.panel{background:linear-gradient(150deg,#151f30,#101827);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 14px 34px #0002;min-width:0}.stat-label{font-size:10px;color:#a4afc3;display:flex;justify-content:space-between;align-items:center}.stat-icon{width:27px;height:27px;border-radius:8px;background:#28264b;color:#aaa6ff;display:grid;place-items:center}.stat-value{font-size:27px;font-weight:750;margin:8px 0 1px}.stat-note,.panel-sub{font-size:9px;color:#8794aa}.two-col{grid-template-columns:1.4fr 1fr;margin-bottom:14px}.three-col{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:13px}.panel-title{font-size:12px;margin:0;font-weight:680}.panel-sub{margin-top:3px}.control{background:#0e1625;border:1px solid #303c53;color:#cad4e7;padding:7px 9px;border-radius:7px;font-size:10px;min-height:30px}.chart{width:100%;height:185px;display:block}.chart-grid{stroke:#29344a;stroke-dasharray:4 5}.chart-label{fill:#8290a7;font-size:10px}.chart-value{fill:#cdd4e3;font-size:10px}.chart-area{fill:url(#areaFill)}.chart-line{fill:none;stroke:#9692ff;stroke-width:3;stroke-linecap:round}.chart-dot{fill:#aaa6ff;stroke:#282648;stroke-width:3}.nature-rows{display:grid;gap:13px;margin-top:18px}.nature-row{display:grid;grid-template-columns:88px 1fr 29px;gap:9px;align-items:center;font-size:9px}.nature-row span{color:#a6b1c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.progress-track,.project-track{height:6px;border-radius:8px;background:#273145;overflow:hidden}.progress-track i,.project-track i{display:block;height:100%;width:var(--w);background:var(--c,#7773ed);border-radius:8px}.nature-row b{text-align:right}.donut-box{min-height:150px;display:flex;align-items:center;justify-content:center;gap:17px}.donut{width:118px;height:118px;position:relative}.donut svg{width:100%;height:100%;transform:rotate(-90deg)}.donut circle{fill:none;stroke-width:15}.donut-bg{stroke:#2a3449}.donut-seg{stroke-linecap:butt}.donut-label{position:absolute;inset:0;display:grid;align-content:center;text-align:center}.donut-label strong{font-size:23px}.donut-label span{font-size:9px;color:#8895ab}.legend-list{display:grid;gap:9px;font-size:9px;color:#a7b2c5}.legend-key{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}.project-mini{display:grid;gap:12px}.project-row-title{display:flex;justify-content:space-between;font-size:9px;margin-bottom:5px}.project-row-title span{color:#a2afc3}.schedule-item{display:grid;grid-template-columns:48px 10px 1fr auto;gap:8px;align-items:stretch;padding:10px 0;border-bottom:1px solid #263146}.schedule-item:last-child{border:0}.event-time{font-size:9px;color:#abb6c9}.event-rail{position:relative;width:2px;background:#3e3d71;margin:auto;min-height:32px}.event-rail:before{content:"";position:absolute;top:2px;left:-4px;width:8px;height:8px;border-radius:50%;border:2px solid #9995ff;background:#151d2c}.event-name{font-size:10px;font-weight:620}.event-detail{font-size:9px;color:#8694aa;margin-top:2px}.repeat-tag{color:#a29fff;margin-left:6px}.table-panel{padding:0;overflow:hidden}.table-head{padding:16px 17px}.table-tools{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}.search{width:180px}.table-wrap{overflow:auto}.table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}.table th{font-size:8px;text-transform:uppercase;letter-spacing:.5px;color:#8794aa;background:#101725;padding:10px 11px;border-block:1px solid #263147}.table td{font-size:9px;color:#c8d0df;padding:11px;border-bottom:1px solid #242f43}.table tbody tr:hover{background:#192338}.task{font-weight:650;color:#f0f2fb!important}.pill{display:inline-block;border-radius:20px;padding:4px 7px;font-size:8px;font-weight:680}.priority-high{background:#482832;color:#ff9da8}.priority-medium{background:#44361f;color:#f3c879}.priority-low,.status-done{background:#173a34;color:#69d8b5}.status-in-progress{background:#25234e;color:#b4b1ff}.status-planned{background:#263044;color:#a7b2c6}.empty{text-align:center;padding:24px;color:#8a97ac;font-size:10px}.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.project-card{padding:15px}.project-card-top{display:flex;justify-content:space-between;gap:8px}.project-name{font-size:11px;font-weight:680}.project-meta,.project-foot{font-size:9px;color:#8996ab;margin-top:4px}.project-percent{font-weight:700;color:#c5c2ff}.project-card .project-track{margin:14px 0 10px;height:7px}.project-foot{display:flex;justify-content:space-between;align-items:center}.schedule-toolbar{display:flex;gap:7px}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px}.field label{font-size:9px;color:#aab5c9;font-weight:650}.field input,.field select,.field textarea{width:100%;border:1px solid #303b51;background:#0d1524;color:#e6eaf5;padding:9px;border-radius:7px;font-size:10px}.field textarea{min-height:68px;resize:vertical}.field.full,.settings-actions{grid-column:1/-1}.field-row{display:flex;gap:8px}.field-row>*{flex:1;min-width:0}.settings-actions{display:flex;gap:8px}.column-list{display:grid;gap:7px}.column-item{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid #29364c;background:#101827;border-radius:8px;font-size:10px}.column-item small{color:#8290a7;margin-left:6px}.callout{margin-top:12px;padding:10px;border-radius:8px;background:#1a203a;color:#b0b9d0;font-size:9px}.modal-back{position:fixed;inset:0;background:#030610cf;backdrop-filter:blur(7px);display:none;place-items:center;padding:16px;z-index:10}.modal-back.open{display:grid}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;padding:19px;background:#141d2c;border:1px solid #36425a;border-radius:15px;box-shadow:0 25px 90px #000a}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modal-title{font-size:15px;margin:0}.modal-form{display:grid;grid-template-columns:1fr 1fr;gap:11px}.modal-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:7px;margin-top:4px}.toast{position:fixed;z-index:20;bottom:22px;left:50%;transform:translate(-50%,9px);background:#eaf0fb;color:#182137;border-radius:9px;padding:10px 14px;opacity:0;pointer-events:none;font-size:10px;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}.voice{position:fixed;right:20px;bottom:18px;z-index:6;border:1px solid #8581f5;border-radius:26px;padding:10px 15px;background:linear-gradient(135deg,#7773ed,#514acb);color:#fff;font-size:10px;font-weight:700;box-shadow:0 8px 22px #514ddb55}.voice.listening{background:#c94d62}@media(max-width:1050px){.three-col{grid-template-columns:1fr 1fr}.three-col>.panel:last-child{grid-column:1/-1}.project-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:740px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:sticky;z-index:5;padding:8px 9px;flex-direction:row;align-items:center;justify-content:space-between}.brand{margin:0}.brand-caption,.nav-title,.sidebar-foot{display:none}.nav{display:flex;gap:1px;margin:0}.nav-btn{padding:8px}.nav-text{display:none}main{padding:18px 11px 50px}.page-title{font-size:20px}.date-text{display:none}.top-right .button{padding:7px}.stats{grid-template-columns:1fr 1fr;gap:8px}.two-col,.three-col{grid-template-columns:1fr}.three-col>.panel:last-child{grid-column:auto}.panel{padding:13px}.table-head{padding:13px}.table-head.panel-head{display:block}.table-tools{justify-content:flex-start;margin-top:8px}.search{width:100%}.project-grid,.settings-grid{grid-template-columns:1fr}.field.full,.settings-actions{grid-column:auto}.modal-form{grid-template-columns:1fr}.modal-actions{grid-column:auto}.voice{right:11px;bottom:11px}.schedule-item{grid-template-columns:42px 9px 1fr auto;gap:7px}}
-.loading.hide{display:none!important}</style><link rel="stylesheet" href="workday-theme.css"><link rel="stylesheet" href="workday-workspace.css"></head><body>
-<div class="loading" id="loading" style="position:fixed;inset:0;z-index:50;background:#090d18;display:grid;place-items:center;color:#aeb9ce">Opening workspace…</div>
-<div class="app"><aside class="sidebar"><div class="brand"><div class="brand-logo">W</div><div><div class="brand-name" id="brandName">Workday</div><div class="brand-caption">OPERATIONS WORKSPACE</div></div></div><div class="nav-title">Workspace</div><nav class="nav"><button class="nav-btn active" data-view="home"><span class="nav-ico">⌂</span><span class="nav-text">Home</span></button><button class="nav-btn" data-view="overview"><span class="nav-ico">▦</span><span class="nav-text">Overview</span></button><button class="nav-btn" data-view="worklog"><span class="nav-ico">☷</span><span class="nav-text">Work log</span></button><button class="nav-btn" data-view="projects"><span class="nav-ico">◫</span><span class="nav-text">Projects</span></button><button class="nav-btn" data-view="inventory"><span class="nav-ico">▤</span><span class="nav-text">Server inventory</span></button><button class="nav-btn" data-view="schedule"><span class="nav-ico">▣</span><span class="nav-text">Schedule</span></button></nav><div class="nav-title">Preferences</div><nav class="nav"><button class="nav-btn" data-view="columns"><span class="nav-ico">☷</span><span class="nav-text">Configuration</span></button></nav><div class="sidebar-foot"><div class="db-state"><i class="db-dot"></i><span id="dbLabel">Local database</span></div></div></aside>
-<main><header class="topbar"><div><div class="crumb" id="crumb">Daily operations</div><h1 class="page-title" id="pageTitle">Home</h1></div><div class="top-right"><span class="date-text" id="dateText"></span><button class="button" id="sectionExport" data-ws-export="current" hidden>↓ Export section</button><button class="button primary" data-action="add-log">＋ Add work</button><div class="profile-wrap settings-wrap"><button type="button" class="profile-trigger settings-trigger" id="settingsToggle" aria-label="Appearance settings" aria-expanded="false" aria-controls="settingsMenu">⚙</button><div class="profile-menu" id="settingsMenu" hidden><strong>Appearance</strong><label class="appearance-field">Theme<select class="control" id="themeSelect"><option value="dark">Dark</option><option value="light">Light</option></select></label><label class="appearance-field">Text size<select class="control" id="fontSelect"><option value="small">Small</option><option value="normal">Default</option><option value="large">Large</option><option value="xlarge">Extra large</option></select></label><span class="appearance-note">Saved in this browser.</span></div></div><div class="profile-wrap" id="homeProfile" hidden><button type="button" class="profile-trigger" id="profileToggle" aria-label="Open profile" aria-expanded="false" aria-controls="profileMenu"><span class="avatar" id="avatar">JD</span><span class="top-name" id="topName">My profile</span><span class="chevron" aria-hidden="true">⌄</span></button><div class="profile-menu profile-card-menu" id="profileMenu" hidden><div class="profile-banner"></div><div class="profile-card-body"><div class="avatar menu-avatar" id="menuAvatar">JD</div><div class="menu-person"><b id="miniName">My profile</b><small id="miniRole">IT Operations</small><small id="profileEmail"></small></div><button type="button" class="button primary" data-ws-action="profile">Edit profile and photo</button></div></div></div></div></header>
-<section class="view active" id="view-home"><article class="panel home-hero"><div class="eyebrow-label">Operations workspace</div><h2 id="homeGreeting">Welcome to Workday</h2><p>Start your day, review your schedule, and open the tools you need.</p><div class="home-actions"><button class="button primary" data-view="overview">Open overview →</button><button class="button" data-view="schedule">View schedule</button><button class="button" data-ws-export="workspace">↓ Export entire workspace</button></div></article><div class="home-grid"><button class="panel home-tile" data-view="worklog"><b>Work log</b><span>Review and record daily activities</span></button><button class="panel home-tile" data-view="projects"><b>Projects</b><span>Track ownership and progress</span></button><button class="panel home-tile" data-view="inventory"><b>Server inventory</b><span>Manage your recorded server details</span></button><button class="panel home-tile" data-view="columns"><b>Configuration</b><span>Choose fields, widgets, and reminders</span></button></div></section>
-<section class="view" id="view-overview">
-<article class="panel schedule-feature" data-widget="schedule" data-ws-detail="schedule" tabindex="0" role="button" aria-label="View schedule details"><div class="panel-head"><div><div class="eyebrow-label">Daily plan</div><h2 class="panel-title">Today’s schedule</h2><div class="panel-sub">Your time blocks in order. Select to explore the schedule.</div></div><div class="inline-actions"><button class="button" data-view="schedule">Open schedule</button><button class="button primary" data-action="new-event">＋ Time block</button></div></div><div class="schedule-list" id="scheduleMini"></div></article>
-<div class="grid stats" data-widget="metrics"><article class="panel" data-ws-detail="done" tabindex="0" role="button"><div class="stat-label">Completed today <span class="stat-icon">✓</span></div><div class="stat-value" id="metricDone">0</div><div class="stat-note">View completed work</div></article><article class="panel" data-ws-detail="hours" tabindex="0" role="button"><div class="stat-label">Hours logged <span class="stat-icon">◷</span></div><div class="stat-value" id="metricHours">0h</div><div class="stat-note">View today’s activity</div></article><article class="panel" data-ws-detail="high" tabindex="0" role="button"><div class="stat-label">High priority open <span class="stat-icon">↑</span></div><div class="stat-value" id="metricHigh">0</div><div class="stat-note">View priority items</div></article><article class="panel" data-ws-detail="projects" tabindex="0" role="button"><div class="stat-label">Active projects <span class="stat-icon">◫</span></div><div class="stat-value" id="metricProjects">0</div><div class="stat-note">View project progress</div></article></div>
-<div class="grid two-col"><article class="panel" data-widget="trend" data-ws-detail="trend" tabindex="0" role="button"><div class="panel-head"><div><h2 class="panel-title">Work hours trend</h2><div class="panel-sub">Select for daily records</div></div><select class="control" id="trendRange" aria-label="Trend range"><option value="week">Last 7 days</option><option value="month">This month · weekly</option></select></div><div id="hoursChart"></div></article><article class="panel" data-widget="nature" data-ws-detail="nature" tabindex="0" role="button"><div class="panel-head"><div><h2 class="panel-title">Work by nature</h2><div class="panel-sub">Select for activity breakdown</div></div><span class="panel-sub" id="natureTotal">Today</span></div><div id="natureChart"></div></article></div>
-<div class="grid two-col"><article class="panel" data-widget="priority" data-ws-detail="priority" tabindex="0" role="button"><div class="panel-head"><div><h2 class="panel-title">Priority mix</h2><div class="panel-sub">Open work items by priority</div></div></div><div id="priorityChart"></div></article><article class="panel" data-widget="projects" data-ws-detail="projects" tabindex="0" role="button"><div class="panel-head"><div><h2 class="panel-title">Projects at a glance</h2><div class="panel-sub">Current completion progress</div></div><button class="button sm" data-action="new-project">＋ New</button></div><div class="project-mini" id="projectMini"></div></article></div>
-<article class="panel table-panel" data-widget="recent" data-ws-detail="recent" tabindex="0" role="button"><div class="table-head panel-head"><div><h2 class="panel-title">Recent work</h2><div class="panel-sub">Select to inspect recent records</div></div><button class="button sm" data-view="worklog">View all work →</button></div><div class="table-wrap"><table class="table"><thead id="recentHead"></thead><tbody id="recentBody"></tbody></table></div></article></section>
-<section class="view" id="view-worklog"><article class="panel table-panel"><div class="table-head panel-head"><div><h2 class="panel-title">Work log</h2><div class="panel-sub">Record, review, and filter daily activity</div></div><button class="button primary" data-action="add-log">＋ Add activity</button></div><div class="table-head" style="padding-top:0"><div class="table-tools"><input class="control search" id="logSearch" placeholder="Search work log…"><select class="control" id="filterStatus"><option value="">All status</option><option>Planned</option><option>In progress</option><option>Done</option></select><select class="control" id="filterPriority"><option value="">All priority</option><option>High</option><option>Medium</option><option>Low</option></select><select class="control" id="filterNature"><option value="">All nature</option></select><button class="button sm" data-ws-export="worklog">↓ Export work log</button></div></div><div class="table-wrap"><table class="table"><thead id="logHead"></thead><tbody id="logBody"></tbody></table></div></article></section>
-<section class="view" id="view-projects"><div class="panel-head"><div><h2 class="panel-title">Project tracker</h2><div class="panel-sub">Track milestones, ownership, and project progress</div></div><button class="button primary" data-action="new-project">＋ Add project</button></div><div class="project-grid" id="projectGrid"></div></section>
-<section class="view" id="view-schedule"><article class="panel"><div class="panel-head"><div><h2 class="panel-title">Schedule and time blocks</h2><div class="panel-sub">Plan the day and set recurring routines</div></div><div class="schedule-toolbar"><input class="control" id="scheduleDate" type="date" aria-label="Schedule date"><button class="button primary" data-action="new-event">＋ Add time block</button></div></div><div class="schedule-list" id="scheduleList"></div></article></section>
-<section class="view" id="view-inventory"><article class="panel table-panel"><div class="table-head panel-head"><div><h2 class="panel-title">Server inventory</h2><div class="panel-sub">Manually maintained server and capacity records</div></div><div class="inline-actions"><button class="button" data-ws-export="inventory">↓ Export inventory</button><button class="button primary" data-ws-action="new-inventory">＋ Add server</button></div></div><div class="table-head" style="padding-top:0"><input class="control" id="inventorySearch" placeholder="Search inventory…" aria-label="Search inventory"><select class="control" id="inventoryType"><option value="">All types</option><option>Windows</option><option>Linux</option><option>Other</option></select></div><div class="table-wrap"><table class="table"><thead id="inventoryHead"></thead><tbody id="inventoryBody"></tbody></table></div></article></section>
-<section class="view" id="view-columns"><article class="panel"><div class="panel-head"><div><h2 class="panel-title">Work log columns</h2><div class="panel-sub">Choose fields shown in logs and CSV exports</div></div></div><div class="column-list" id="columnList"></div><form id="columnForm" class="field-row" style="margin-top:13px"><input class="control" name="column" placeholder="Add a field · e.g. Ticket ID" required><button class="button primary">Add column</button></form><div class="callout">Custom fields are available when you add or edit an activity. Exports include selected columns.</div></article></section></main></div>
-<button type="button" class="assistant-toggle" id="assistantToggle" aria-expanded="false" aria-controls="assistantPanel">✦ AI assistant</button>
-<section class="assistant-panel" id="assistantPanel" aria-label="Workday assistant" hidden><header class="assistant-head"><div><h2>Workday assistant</h2><small>Ask about your workspace</small></div><button type="button" class="button icon" id="assistantClose" aria-label="Close assistant">×</button></header><div class="assistant-messages" id="assistantMessages" role="log" aria-live="polite"></div><div class="assistant-suggestions" id="assistantSuggestions"><button type="button" class="button sm" data-question="Summarize this week">Weekly summary</button><button type="button" class="button sm" data-question="Show open priorities">Priorities</button><button type="button" class="button sm" data-question="Show schedule today">Today’s schedule</button></div><details class="assistant-settings"><summary>Local AI settings</summary><p>Enable a local Ollama model for open-ended answers. Questions and a summary of recent work are sent to the local model service.</p><label class="check-row"><input type="checkbox" id="modelEnabled"> Use local model</label><label class="field"><span>Model name</span><input id="modelName" list="modelList" value="llama3.2"><datalist id="modelList"></datalist></label><button type="button" class="button sm" id="modelCheck">Check connection</button><p id="modelStatus" role="status">Built-in workspace answers are available without a model.</p></details><form class="assistant-compose" id="assistantForm"><input class="control" id="assistantInput" maxlength="2000" placeholder="Ask about your work…" aria-label="Ask the assistant" required><button type="button" class="button" id="voiceButton" title="Speak a command" aria-label="Speak a command"><span id="voiceLabel">Mic</span></button><button type="submit" class="button primary" id="assistantSend">Send</button></form></section><div class="toast" id="toast" role="status"></div><div class="modal-back" id="modalBack"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
-<script src="workday-ui.js"></script><script src="workday-workspace.js"></script><script src="workday-assistant.js"></script><script src="workday-app.js"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Workday · Operations dashboard</title>
+    <style>
+      :root {
+        --bg: #090d18;
+        --panel: #131d2e;
+        --line: #29364c;
+        --text: #edf1fb;
+        --muted: #91a0b8;
+        --blue: #8582ff;
+        --green: #4bc9a2;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(ellipse at 78% -15%, #292750, transparent 34%), var(--bg);
+        color: var(--text);
+        font:
+          14px/1.45 Inter,
+          system-ui,
+          "Segoe UI",
+          sans-serif;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      .app {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 245px 1fr;
+      }
+      .sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        background: #0d1322;
+        border-right: 1px solid #222e43;
+        padding: 22px 14px;
+        display: flex;
+        flex-direction: column;
+      }
+      .brand {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin: 2px 10px 28px;
+      }
+      .brand-logo {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        background: linear-gradient(145deg, #9d99ff, #514bd1);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+      }
+      .brand-name {
+        font-weight: 750;
+      }
+      .brand-caption {
+        font-size: 9px;
+        color: #77849c;
+        letter-spacing: 0.7px;
+      }
+      .nav-title {
+        font-size: 9px;
+        color: #73809a;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        padding: 0 10px;
+        margin: 0 0 7px;
+      }
+      .nav {
+        display: grid;
+        gap: 5px;
+        margin-bottom: 21px;
+      }
+      .nav-btn {
+        border: 1px solid transparent;
+        background: transparent;
+        color: #a7b2c8;
+        text-align: left;
+        border-radius: 9px;
+        padding: 10px;
+        display: flex;
+        gap: 11px;
+        align-items: center;
+      }
+      .nav-btn:hover,
+      .nav-btn.active {
+        background: #1d2340;
+        color: white;
+        border-color: #36385f;
+      }
+      .nav-ico {
+        color: #9a96ff;
+      }
+      .nav-text {
+        font-size: 11px;
+      }
+      .sidebar-foot {
+        margin-top: auto;
+      }
+      .db-state {
+        font-size: 9px;
+        color: #8b98ae;
+        padding: 10px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .db-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+      .user-mini {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 10px;
+        border: 1px solid var(--line);
+        background: #141d2d;
+        border-radius: 10px;
+      }
+      .avatar {
+        width: 31px;
+        height: 31px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #36375e;
+        color: #d8d7ff;
+        font-weight: 700;
+      }
+      .user-mini b,
+      .user-mini small {
+        display: block;
+        font-size: 10px;
+      }
+      .user-mini small {
+        color: var(--muted);
+      }
+      main {
+        min-width: 0;
+        max-width: 1550px;
+        width: 100%;
+        margin: auto;
+        padding: 27px clamp(15px, 3vw, 42px) 55px;
+      }
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+      .crumb {
+        font-size: 10px;
+        color: var(--muted);
+      }
+      .page-title {
+        font-size: 24px;
+        letter-spacing: -0.5px;
+        margin: 2px 0 0;
+      }
+      .top-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .date-text {
+        font-size: 10px;
+        color: #8996ad;
+      }
+      .button {
+        border: 1px solid #334056;
+        background: #151f31;
+        color: #d3dceb;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-size: 10px;
+        font-weight: 650;
+      }
+      .button:hover {
+        background: #202b42;
+        color: white;
+      }
+      .button.primary {
+        background: linear-gradient(135deg, #7773f0, #5752d2);
+        border-color: #7773f0;
+        color: white;
+      }
+      .button.danger {
+        background: #291923;
+        border-color: #62333e;
+        color: #ff9da8;
+      }
+      .button.sm {
+        padding: 6px 9px;
+        font-size: 9px;
+      }
+      .button.icon {
+        height: 29px;
+        width: 29px;
+        padding: 0;
+      }
+      .view {
+        display: none;
+      }
+      .view.active {
+        display: block;
+        animation: fade 0.2s;
+      }
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateY(4px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .grid {
+        display: grid;
+        gap: 14px;
+      }
+      .stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-bottom: 14px;
+      }
+      .panel {
+        background: linear-gradient(150deg, #151f30, #101827);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px;
+        box-shadow: 0 14px 34px #0002;
+        min-width: 0;
+      }
+      .stat-label {
+        font-size: 10px;
+        color: #a4afc3;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .stat-icon {
+        width: 27px;
+        height: 27px;
+        border-radius: 8px;
+        background: #28264b;
+        color: #aaa6ff;
+        display: grid;
+        place-items: center;
+      }
+      .stat-value {
+        font-size: 27px;
+        font-weight: 750;
+        margin: 8px 0 1px;
+      }
+      .stat-note,
+      .panel-sub {
+        font-size: 9px;
+        color: #8794aa;
+      }
+      .two-col {
+        grid-template-columns: 1.4fr 1fr;
+        margin-bottom: 14px;
+      }
+      .three-col {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-bottom: 14px;
+      }
+      .panel-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 13px;
+      }
+      .panel-title {
+        font-size: 12px;
+        margin: 0;
+        font-weight: 680;
+      }
+      .panel-sub {
+        margin-top: 3px;
+      }
+      .control {
+        background: #0e1625;
+        border: 1px solid #303c53;
+        color: #cad4e7;
+        padding: 7px 9px;
+        border-radius: 7px;
+        font-size: 10px;
+        min-height: 30px;
+      }
+      .chart {
+        width: 100%;
+        height: 185px;
+        display: block;
+      }
+      .chart-grid {
+        stroke: #29344a;
+        stroke-dasharray: 4 5;
+      }
+      .chart-label {
+        fill: #8290a7;
+        font-size: 10px;
+      }
+      .chart-value {
+        fill: #cdd4e3;
+        font-size: 10px;
+      }
+      .chart-area {
+        fill: url(#areaFill);
+      }
+      .chart-line {
+        fill: none;
+        stroke: #9692ff;
+        stroke-width: 3;
+        stroke-linecap: round;
+      }
+      .chart-dot {
+        fill: #aaa6ff;
+        stroke: #282648;
+        stroke-width: 3;
+      }
+      .nature-rows {
+        display: grid;
+        gap: 13px;
+        margin-top: 18px;
+      }
+      .nature-row {
+        display: grid;
+        grid-template-columns: 88px 1fr 29px;
+        gap: 9px;
+        align-items: center;
+        font-size: 9px;
+      }
+      .nature-row span {
+        color: #a6b1c4;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .progress-track,
+      .project-track {
+        height: 6px;
+        border-radius: 8px;
+        background: #273145;
+        overflow: hidden;
+      }
+      .progress-track i,
+      .project-track i {
+        display: block;
+        height: 100%;
+        width: var(--w);
+        background: var(--c, #7773ed);
+        border-radius: 8px;
+      }
+      .nature-row b {
+        text-align: right;
+      }
+      .donut-box {
+        min-height: 150px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 17px;
+      }
+      .donut {
+        width: 118px;
+        height: 118px;
+        position: relative;
+      }
+      .donut svg {
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+      }
+      .donut circle {
+        fill: none;
+        stroke-width: 15;
+      }
+      .donut-bg {
+        stroke: #2a3449;
+      }
+      .donut-seg {
+        stroke-linecap: butt;
+      }
+      .donut-label {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        align-content: center;
+        text-align: center;
+      }
+      .donut-label strong {
+        font-size: 23px;
+      }
+      .donut-label span {
+        font-size: 9px;
+        color: #8895ab;
+      }
+      .legend-list {
+        display: grid;
+        gap: 9px;
+        font-size: 9px;
+        color: #a7b2c5;
+      }
+      .legend-key {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 5px;
+      }
+      .project-mini {
+        display: grid;
+        gap: 12px;
+      }
+      .project-row-title {
+        display: flex;
+        justify-content: space-between;
+        font-size: 9px;
+        margin-bottom: 5px;
+      }
+      .project-row-title span {
+        color: #a2afc3;
+      }
+      .schedule-item {
+        display: grid;
+        grid-template-columns: 48px 10px 1fr auto;
+        gap: 8px;
+        align-items: stretch;
+        padding: 10px 0;
+        border-bottom: 1px solid #263146;
+      }
+      .schedule-item:last-child {
+        border: 0;
+      }
+      .event-time {
+        font-size: 9px;
+        color: #abb6c9;
+      }
+      .event-rail {
+        position: relative;
+        width: 2px;
+        background: #3e3d71;
+        margin: auto;
+        min-height: 32px;
+      }
+      .event-rail:before {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: -4px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        border: 2px solid #9995ff;
+        background: #151d2c;
+      }
+      .event-name {
+        font-size: 10px;
+        font-weight: 620;
+      }
+      .event-detail {
+        font-size: 9px;
+        color: #8694aa;
+        margin-top: 2px;
+      }
+      .repeat-tag {
+        color: #a29fff;
+        margin-left: 6px;
+      }
+      .table-panel {
+        padding: 0;
+        overflow: hidden;
+      }
+      .table-head {
+        padding: 16px 17px;
+      }
+      .table-tools {
+        display: flex;
+        gap: 6px;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+      }
+      .search {
+        width: 180px;
+      }
+      .table-wrap {
+        overflow: auto;
+      }
+      .table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: left;
+        white-space: nowrap;
+      }
+      .table th {
+        font-size: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #8794aa;
+        background: #101725;
+        padding: 10px 11px;
+        border-block: 1px solid #263147;
+      }
+      .table td {
+        font-size: 9px;
+        color: #c8d0df;
+        padding: 11px;
+        border-bottom: 1px solid #242f43;
+      }
+      .table tbody tr:hover {
+        background: #192338;
+      }
+      .task {
+        font-weight: 650;
+        color: #f0f2fb !important;
+      }
+      .pill {
+        display: inline-block;
+        border-radius: 20px;
+        padding: 4px 7px;
+        font-size: 8px;
+        font-weight: 680;
+      }
+      .priority-high {
+        background: #482832;
+        color: #ff9da8;
+      }
+      .priority-medium {
+        background: #44361f;
+        color: #f3c879;
+      }
+      .priority-low,
+      .status-done {
+        background: #173a34;
+        color: #69d8b5;
+      }
+      .status-in-progress {
+        background: #25234e;
+        color: #b4b1ff;
+      }
+      .status-planned {
+        background: #263044;
+        color: #a7b2c6;
+      }
+      .empty {
+        text-align: center;
+        padding: 24px;
+        color: #8a97ac;
+        font-size: 10px;
+      }
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .project-card {
+        padding: 15px;
+      }
+      .project-card-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .project-name {
+        font-size: 11px;
+        font-weight: 680;
+      }
+      .project-meta,
+      .project-foot {
+        font-size: 9px;
+        color: #8996ab;
+        margin-top: 4px;
+      }
+      .project-percent {
+        font-weight: 700;
+        color: #c5c2ff;
+      }
+      .project-card .project-track {
+        margin: 14px 0 10px;
+        height: 7px;
+      }
+      .project-foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .schedule-toolbar {
+        display: flex;
+        gap: 7px;
+      }
+      .settings-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .field {
+        display: grid;
+        gap: 5px;
+      }
+      .field label {
+        font-size: 9px;
+        color: #aab5c9;
+        font-weight: 650;
+      }
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        border: 1px solid #303b51;
+        background: #0d1524;
+        color: #e6eaf5;
+        padding: 9px;
+        border-radius: 7px;
+        font-size: 10px;
+      }
+      .field textarea {
+        min-height: 68px;
+        resize: vertical;
+      }
+      .field.full,
+      .settings-actions {
+        grid-column: 1/-1;
+      }
+      .field-row {
+        display: flex;
+        gap: 8px;
+      }
+      .field-row > * {
+        flex: 1;
+        min-width: 0;
+      }
+      .settings-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .column-list {
+        display: grid;
+        gap: 7px;
+      }
+      .column-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 10px;
+        border: 1px solid #29364c;
+        background: #101827;
+        border-radius: 8px;
+        font-size: 10px;
+      }
+      .column-item small {
+        color: #8290a7;
+        margin-left: 6px;
+      }
+      .callout {
+        margin-top: 12px;
+        padding: 10px;
+        border-radius: 8px;
+        background: #1a203a;
+        color: #b0b9d0;
+        font-size: 9px;
+      }
+      .modal-back {
+        position: fixed;
+        inset: 0;
+        background: #030610cf;
+        backdrop-filter: blur(7px);
+        display: none;
+        place-items: center;
+        padding: 16px;
+        z-index: 10;
+      }
+      .modal-back.open {
+        display: grid;
+      }
+      .modal {
+        width: min(560px, 100%);
+        max-height: 90vh;
+        overflow: auto;
+        padding: 19px;
+        background: #141d2c;
+        border: 1px solid #36425a;
+        border-radius: 15px;
+        box-shadow: 0 25px 90px #000a;
+      }
+      .modal-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+      .modal-title {
+        font-size: 15px;
+        margin: 0;
+      }
+      .modal-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 11px;
+      }
+      .modal-actions {
+        grid-column: 1/-1;
+        display: flex;
+        justify-content: flex-end;
+        gap: 7px;
+        margin-top: 4px;
+      }
+      .toast {
+        position: fixed;
+        z-index: 20;
+        bottom: 22px;
+        left: 50%;
+        transform: translate(-50%, 9px);
+        background: #eaf0fb;
+        color: #182137;
+        border-radius: 9px;
+        padding: 10px 14px;
+        opacity: 0;
+        pointer-events: none;
+        font-size: 10px;
+        transition: 0.2s;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      .voice {
+        position: fixed;
+        right: 20px;
+        bottom: 18px;
+        z-index: 6;
+        border: 1px solid #8581f5;
+        border-radius: 26px;
+        padding: 10px 15px;
+        background: linear-gradient(135deg, #7773ed, #514acb);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        box-shadow: 0 8px 22px #514ddb55;
+      }
+      .voice.listening {
+        background: #c94d62;
+      }
+      @media (max-width: 1050px) {
+        .three-col {
+          grid-template-columns: 1fr 1fr;
+        }
+        .three-col > .panel:last-child {
+          grid-column: 1/-1;
+        }
+        .project-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 740px) {
+        .app {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          height: auto;
+          position: sticky;
+          z-index: 5;
+          padding: 8px 9px;
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+        .brand {
+          margin: 0;
+        }
+        .brand-caption,
+        .nav-title,
+        .sidebar-foot {
+          display: none;
+        }
+        .nav {
+          display: flex;
+          gap: 1px;
+          margin: 0;
+        }
+        .nav-btn {
+          padding: 8px;
+        }
+        .nav-text {
+          display: none;
+        }
+        main {
+          padding: 18px 11px 50px;
+        }
+        .page-title {
+          font-size: 20px;
+        }
+        .date-text {
+          display: none;
+        }
+        .top-right .button {
+          padding: 7px;
+        }
+        .stats {
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+        }
+        .two-col,
+        .three-col {
+          grid-template-columns: 1fr;
+        }
+        .three-col > .panel:last-child {
+          grid-column: auto;
+        }
+        .panel {
+          padding: 13px;
+        }
+        .table-head {
+          padding: 13px;
+        }
+        .table-head.panel-head {
+          display: block;
+        }
+        .table-tools {
+          justify-content: flex-start;
+          margin-top: 8px;
+        }
+        .search {
+          width: 100%;
+        }
+        .project-grid,
+        .settings-grid {
+          grid-template-columns: 1fr;
+        }
+        .field.full,
+        .settings-actions {
+          grid-column: auto;
+        }
+        .modal-form {
+          grid-template-columns: 1fr;
+        }
+        .modal-actions {
+          grid-column: auto;
+        }
+        .voice {
+          right: 11px;
+          bottom: 11px;
+        }
+        .schedule-item {
+          grid-template-columns: 42px 9px 1fr auto;
+          gap: 7px;
+        }
+      }
+      .loading.hide {
+        display: none !important;
+      }
+    </style>
+    <link rel="stylesheet" href="workday-theme.css" />
+    <link rel="stylesheet" href="workday-workspace.css" />
+  </head>
+  <body>
+    <div
+      class="loading"
+      id="loading"
+      style="
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: #090d18;
+        display: grid;
+        place-items: center;
+        color: #aeb9ce;
+      "
+    >
+      Opening workspace…
+    </div>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-logo">W</div>
+          <div>
+            <div class="brand-name" id="brandName">Workday</div>
+            <div class="brand-caption">OPERATIONS WORKSPACE</div>
+          </div>
+        </div>
+        <div class="nav-title">Workspace</div>
+        <nav class="nav">
+          <button class="nav-btn active" data-view="home">
+            <span class="nav-ico">⌂</span><span class="nav-text">Home</span></button
+          ><button class="nav-btn" data-view="overview">
+            <span class="nav-ico">▦</span><span class="nav-text">Overview</span></button
+          ><button class="nav-btn" data-view="worklog">
+            <span class="nav-ico">☷</span><span class="nav-text">Work log</span></button
+          ><button class="nav-btn" data-view="projects">
+            <span class="nav-ico">◫</span><span class="nav-text">Projects</span></button
+          ><button class="nav-btn" data-view="inventory">
+            <span class="nav-ico">▤</span><span class="nav-text">Server inventory</span></button
+          ><button class="nav-btn" data-view="schedule">
+            <span class="nav-ico">▣</span><span class="nav-text">Schedule</span>
+          </button>
+        </nav>
+        <div class="nav-title">Preferences</div>
+        <nav class="nav">
+          <button class="nav-btn" data-view="columns">
+            <span class="nav-ico">☷</span><span class="nav-text">Configuration</span>
+          </button>
+        </nav>
+        <div class="sidebar-foot">
+          <div class="db-state"><i class="db-dot"></i><span id="dbLabel">Local database</span></div>
+        </div>
+      </aside>
+      <main>
+        <header class="topbar">
+          <div>
+            <div class="crumb" id="crumb">Daily operations</div>
+            <h1 class="page-title" id="pageTitle">Home</h1>
+          </div>
+          <div class="top-right">
+            <span class="date-text" id="dateText"></span
+            ><button class="button" id="sectionExport" data-ws-export="current" hidden>
+              ↓ Export section</button
+            ><button class="button primary" data-action="add-log">＋ Add work</button>
+            <div class="profile-wrap settings-wrap">
+              <button
+                type="button"
+                class="profile-trigger settings-trigger"
+                id="settingsToggle"
+                aria-label="Appearance settings"
+                aria-expanded="false"
+                aria-controls="settingsMenu"
+              >
+                ⚙
+              </button>
+              <div class="profile-menu" id="settingsMenu" hidden>
+                <strong>Appearance</strong
+                ><label class="appearance-field"
+                  >Theme<select class="control" id="themeSelect">
+                    <option value="dark">Dark</option>
+                    <option value="light">Light</option>
+                  </select></label
+                ><label class="appearance-field"
+                  >Text size<select class="control" id="fontSelect">
+                    <option value="small">Small</option>
+                    <option value="normal">Default</option>
+                    <option value="large">Large</option>
+                    <option value="xlarge">Extra large</option>
+                  </select></label
+                ><span class="appearance-note">Saved in this browser.</span>
+              </div>
+            </div>
+            <div class="profile-wrap" id="homeProfile" hidden>
+              <button
+                type="button"
+                class="profile-trigger"
+                id="profileToggle"
+                aria-label="Open profile"
+                aria-expanded="false"
+                aria-controls="profileMenu"
+              >
+                <span class="avatar" id="avatar">JD</span
+                ><span class="top-name" id="topName">My profile</span
+                ><span class="chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div class="profile-menu profile-card-menu" id="profileMenu" hidden>
+                <div class="profile-banner"></div>
+                <div class="profile-card-body">
+                  <div class="avatar menu-avatar" id="menuAvatar">JD</div>
+                  <div class="menu-person">
+                    <b id="miniName">My profile</b><small id="miniRole">IT Operations</small
+                    ><small id="profileEmail"></small>
+                  </div>
+                  <button type="button" class="button primary" data-ws-action="profile">
+                    Edit profile and photo
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+        <section class="view active" id="view-home">
+          <article class="panel home-hero">
+            <div class="eyebrow-label">Operations workspace</div>
+            <h2 id="homeGreeting">Welcome to Workday</h2>
+            <p>Start your day, review your schedule, and open the tools you need.</p>
+            <div class="home-actions">
+              <button class="button primary" data-view="overview">Open overview →</button
+              ><button class="button" data-view="schedule">View schedule</button
+              ><button class="button" data-ws-export="workspace">↓ Export entire workspace</button>
+            </div>
+          </article>
+          <div class="home-grid">
+            <button class="panel home-tile" data-view="worklog">
+              <b>Work log</b><span>Review and record daily activities</span></button
+            ><button class="panel home-tile" data-view="projects">
+              <b>Projects</b><span>Track ownership and progress</span></button
+            ><button class="panel home-tile" data-view="inventory">
+              <b>Server inventory</b><span>Manage your recorded server details</span></button
+            ><button class="panel home-tile" data-view="columns">
+              <b>Configuration</b><span>Choose fields, widgets, and reminders</span>
+            </button>
+          </div>
+        </section>
+        <section class="view" id="view-overview">
+          <article
+            class="panel schedule-feature"
+            data-widget="schedule"
+            data-ws-detail="schedule"
+            tabindex="0"
+            role="button"
+            aria-label="View schedule details"
+          >
+            <div class="panel-head">
+              <div>
+                <div class="eyebrow-label">Daily plan</div>
+                <h2 class="panel-title">Today’s schedule</h2>
+                <div class="panel-sub">
+                  Your time blocks in order. Select to explore the schedule.
+                </div>
+              </div>
+              <div class="inline-actions">
+                <button class="button" data-view="schedule">Open schedule</button
+                ><button class="button primary" data-action="new-event">＋ Time block</button>
+              </div>
+            </div>
+            <div class="schedule-list" id="scheduleMini"></div>
+          </article>
+          <div class="grid stats" data-widget="metrics">
+            <article class="panel" data-ws-detail="done" tabindex="0" role="button">
+              <div class="stat-label">Completed today <span class="stat-icon">✓</span></div>
+              <div class="stat-value" id="metricDone">0</div>
+              <div class="stat-note">View completed work</div>
+            </article>
+            <article class="panel" data-ws-detail="hours" tabindex="0" role="button">
+              <div class="stat-label">Hours logged <span class="stat-icon">◷</span></div>
+              <div class="stat-value" id="metricHours">0h</div>
+              <div class="stat-note">View today’s activity</div>
+            </article>
+            <article class="panel" data-ws-detail="high" tabindex="0" role="button">
+              <div class="stat-label">High priority open <span class="stat-icon">↑</span></div>
+              <div class="stat-value" id="metricHigh">0</div>
+              <div class="stat-note">View priority items</div>
+            </article>
+            <article class="panel" data-ws-detail="projects" tabindex="0" role="button">
+              <div class="stat-label">Active projects <span class="stat-icon">◫</span></div>
+              <div class="stat-value" id="metricProjects">0</div>
+              <div class="stat-note">View project progress</div>
+            </article>
+          </div>
+          <div class="grid two-col">
+            <article
+              class="panel"
+              data-widget="trend"
+              data-ws-detail="trend"
+              tabindex="0"
+              role="button"
+            >
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Work hours trend</h2>
+                  <div class="panel-sub">Select for daily records</div>
+                </div>
+                <select class="control" id="trendRange" aria-label="Trend range">
+                  <option value="week">Last 7 days</option>
+                  <option value="month">This month · weekly</option>
+                </select>
+              </div>
+              <div id="hoursChart"></div>
+            </article>
+            <article
+              class="panel"
+              data-widget="nature"
+              data-ws-detail="nature"
+              tabindex="0"
+              role="button"
+            >
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Work by nature</h2>
+                  <div class="panel-sub">Select for activity breakdown</div>
+                </div>
+                <span class="panel-sub" id="natureTotal">Today</span>
+              </div>
+              <div id="natureChart"></div>
+            </article>
+          </div>
+          <div class="grid two-col">
+            <article
+              class="panel"
+              data-widget="priority"
+              data-ws-detail="priority"
+              tabindex="0"
+              role="button"
+            >
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Priority mix</h2>
+                  <div class="panel-sub">Open work items by priority</div>
+                </div>
+              </div>
+              <div id="priorityChart"></div>
+            </article>
+            <article
+              class="panel"
+              data-widget="projects"
+              data-ws-detail="projects"
+              tabindex="0"
+              role="button"
+            >
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Projects at a glance</h2>
+                  <div class="panel-sub">Current completion progress</div>
+                </div>
+                <button class="button sm" data-action="new-project">＋ New</button>
+              </div>
+              <div class="project-mini" id="projectMini"></div>
+            </article>
+          </div>
+          <article
+            class="panel table-panel"
+            data-widget="recent"
+            data-ws-detail="recent"
+            tabindex="0"
+            role="button"
+          >
+            <div class="table-head panel-head">
+              <div>
+                <h2 class="panel-title">Recent work</h2>
+                <div class="panel-sub">Select to inspect recent records</div>
+              </div>
+              <button class="button sm" data-view="worklog">View all work →</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead id="recentHead"></thead>
+                <tbody id="recentBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="view" id="view-worklog">
+          <article class="panel table-panel">
+            <div class="table-head panel-head">
+              <div>
+                <h2 class="panel-title">Work log</h2>
+                <div class="panel-sub">Record, review, and filter daily activity</div>
+              </div>
+              <button class="button primary" data-action="add-log">＋ Add activity</button>
+            </div>
+            <div class="table-head" style="padding-top: 0">
+              <div class="table-tools">
+                <input
+                  class="control search"
+                  id="logSearch"
+                  placeholder="Search work log…"
+                /><select class="control" id="filterStatus">
+                  <option value="">All status</option>
+                  <option>Planned</option>
+                  <option>In progress</option>
+                  <option>Done</option></select
+                ><select class="control" id="filterPriority">
+                  <option value="">All priority</option>
+                  <option>High</option>
+                  <option>Medium</option>
+                  <option>Low</option></select
+                ><select class="control" id="filterNature">
+                  <option value="">All nature</option></select
+                ><button class="button sm" data-ws-export="worklog">↓ Export work log</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead id="logHead"></thead>
+                <tbody id="logBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="view" id="view-projects">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Project tracker</h2>
+              <div class="panel-sub">Track milestones, ownership, and project progress</div>
+            </div>
+            <button class="button primary" data-action="new-project">＋ Add project</button>
+          </div>
+          <div class="project-grid" id="projectGrid"></div>
+        </section>
+        <section class="view" id="view-schedule">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Schedule and time blocks</h2>
+                <div class="panel-sub">Plan the day and set recurring routines</div>
+              </div>
+              <div class="schedule-toolbar">
+                <input
+                  class="control"
+                  id="scheduleDate"
+                  type="date"
+                  aria-label="Schedule date"
+                /><button class="button primary" data-action="new-event">＋ Add time block</button>
+              </div>
+            </div>
+            <div class="schedule-list" id="scheduleList"></div>
+          </article>
+        </section>
+        <section class="view" id="view-inventory">
+          <article class="panel table-panel">
+            <div class="table-head panel-head">
+              <div>
+                <h2 class="panel-title">Server inventory</h2>
+                <div class="panel-sub">Manually maintained server and capacity records</div>
+              </div>
+              <div class="inline-actions">
+                <button class="button" data-ws-export="inventory">↓ Export inventory</button
+                ><button class="button primary" data-ws-action="new-inventory">
+                  ＋ Add server
+                </button>
+              </div>
+            </div>
+            <div class="table-head" style="padding-top: 0">
+              <input
+                class="control"
+                id="inventorySearch"
+                placeholder="Search inventory…"
+                aria-label="Search inventory"
+              /><select class="control" id="inventoryType">
+                <option value="">All types</option>
+                <option>Windows</option>
+                <option>Linux</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead id="inventoryHead"></thead>
+                <tbody id="inventoryBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section class="view" id="view-columns">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Work log columns</h2>
+                <div class="panel-sub">Choose fields shown in logs and CSV exports</div>
+              </div>
+            </div>
+            <div class="column-list" id="columnList"></div>
+            <form id="columnForm" class="field-row" style="margin-top: 13px">
+              <input
+                class="control"
+                name="column"
+                placeholder="Add a field · e.g. Ticket ID"
+                required
+              /><button class="button primary">Add column</button>
+            </form>
+            <div class="callout">
+              Custom fields are available when you add or edit an activity. Exports include selected
+              columns.
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+    <button
+      type="button"
+      class="assistant-toggle"
+      id="assistantToggle"
+      aria-expanded="false"
+      aria-controls="assistantPanel"
+    >
+      ✦ AI assistant
+    </button>
+    <section class="assistant-panel" id="assistantPanel" aria-label="Workday assistant" hidden>
+      <header class="assistant-head">
+        <div>
+          <h2>Workday assistant</h2>
+          <small>Ask about your workspace</small>
+        </div>
+        <button type="button" class="button icon" id="assistantClose" aria-label="Close assistant">
+          ×
+        </button>
+      </header>
+      <div class="assistant-messages" id="assistantMessages" role="log" aria-live="polite"></div>
+      <div class="assistant-suggestions" id="assistantSuggestions">
+        <button type="button" class="button sm" data-question="Summarize this week">
+          Weekly summary</button
+        ><button type="button" class="button sm" data-question="Show open priorities">
+          Priorities</button
+        ><button type="button" class="button sm" data-question="Show schedule today">
+          Today’s schedule
+        </button>
+      </div>
+      <details class="assistant-settings">
+        <summary>Local AI settings</summary>
+        <p>
+          Enable a local Ollama model for open-ended answers. Questions and a summary of recent work
+          are sent to the local model service.
+        </p>
+        <label class="check-row"><input type="checkbox" id="modelEnabled" /> Use local model</label
+        ><label class="field"
+          ><span>Model name</span
+          ><input id="modelName" list="modelList" value="llama3.2" /><datalist
+            id="modelList"
+          ></datalist></label
+        ><button type="button" class="button sm" id="modelCheck">Check connection</button>
+        <p id="modelStatus" role="status">
+          Built-in workspace answers are available without a model.
+        </p>
+      </details>
+      <form class="assistant-compose" id="assistantForm">
+        <input
+          class="control"
+          id="assistantInput"
+          maxlength="2000"
+          placeholder="Ask about your work…"
+          aria-label="Ask the assistant"
+          required
+        /><button
+          type="button"
+          class="button"
+          id="voiceButton"
+          title="Speak a command"
+          aria-label="Speak a command"
+        >
+          <span id="voiceLabel">Mic</span></button
+        ><button type="submit" class="button primary" id="assistantSend">Send</button>
+      </form>
+    </section>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="modal-back" id="modalBack">
+      <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+    </div>
+    <script src="workday-ui.js"></script>
+    <script src="workday-workspace.js"></script>
+    <script src="workday-assistant.js"></script>
+    <script src="workday-app.js"></script>
+  </body>
+</html>
