@@ -131,6 +131,6 @@ http.createServer(async (request, response) => {
     response.end(content);
   });
 }).listen(port, process.env.RENDER ? "0.0.0.0" : "127.0.0.1", () => {
-  console.log(`Workday Dashboard: http://localhost:${port}`);
+  console.log(`Workday Dashboard: http://dashboard:${port}`);
   console.log("Keep this terminal open while using the dashboard. Press Ctrl+C to stop.");
 });
